@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" fill="none">
+  <rect width="400" height="420" rx="16" fill="#ff3300"/>
+  <rect x="30" y="20" width="340" height="80" rx="4" fill="#ff4411" stroke="#cc2200" stroke-width="2"/>
+  <rect x="60" y="35" width="280" height="50" rx="2" fill="#111"/>
+  <text x="200" y="30" text-anchor="middle" font-family="Helvetica,sans-serif" font-size="10" fill="#ff6633" letter-spacing="3">teenage engineering</text>
+  <text x="80" y="130" font-family="Helvetica,sans-serif" font-size="9" fill="#cc2200">input</text>
+  <text x="155" y="130" font-family="Helvetica,sans-serif" font-size="9" fill="#cc2200">play</text>
+  <text x="275" y="130" font-family="Helvetica,sans-serif" font-size="9" fill="#cc2200">volume</text>
+  <text x="340" y="130" font-family="Helvetica,sans-serif" font-size="9" fill="#cc2200">tape</text>
+  <!-- Speaker grilles -->
+  <circle cx="65" cy="120" r="18" fill="#cc2200"/>
+  <circle cx="335" cy="120" r="18" fill="#cc2200"/>
+  <!-- Main speakers -->
+  <circle cx="145" cy="280" r="90" fill="#dd2200"/>
+  <circle cx="145" cy="280" r="65" fill="#cc1800"/>
+  <circle cx="145" cy="280" r="30" fill="#bb1500"/>
+  <circle cx="255" cy="280" r="90" fill="#dd2200"/>
+  <circle cx="255" cy="280" r="65" fill="#cc1800"/>
+  <circle cx="255" cy="280" r="30" fill="#bb1500"/>
+</svg>

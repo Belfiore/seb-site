@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seb — Product Designer. Builder.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #060606;
+      --text: #f0ede8;
+      --text-body: #c2bdb4;
+      --text-secondary: #8a847a;
+      --text-tertiary: #5a5650;
+      --warm: #e8dcc8;
+      --pop: #ff5e1a;
+      --pop-glow: rgba(255, 94, 26, 0.15);
+      --pop-faint: rgba(255, 94, 26, 0.06);
+      --serif: 'Instrument Serif', Georgia, serif;
+      --mono: 'DM Mono', 'SF Mono', monospace;
+      --sans: 'Inter', -apple-system, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      cursor: default;
+      overflow-x: hidden;
+    }
+
+    .page {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 36px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ---- FLUID BLOBS ---- */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+    }
+
+    .blob.visible { opacity: 1; }
+
+    .blob-1 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, var(--pop-glow) 0%, transparent 70%);
+      top: -100px;
+      right: -150px;
+      animation: drift1 20s ease-in-out infinite;
+    }
+
+    .blob-2 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(255,94,26,0.08) 0%, transparent 70%);
+      top: 50%;
+      left: -200px;
+      animation: drift2 25s ease-in-out infinite;
+    }
+
+    .blob-3 {
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(circle, rgba(255,94,26,0.06) 0%, transparent 70%);
+      bottom: 10%;
+      right: -100px;
+      animation: drift3 18s ease-in-out infinite;
+    }
+
+    @keyframes drift1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(-60px, 80px) scale(1.1); }
+      66% { transform: translate(40px, -40px) scale(0.95); }
+    }
+
+    @keyframes drift2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(80px, -60px) scale(1.15); }
+    }
+
+    @keyframes drift3 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      40% { transform: translate(-50px, 50px) scale(1.1); }
+      80% { transform: translate(30px, -30px) scale(0.9); }
+    }
+
+    /* ---- CURSOR GLOW ---- */
+    .cursor-glow {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,94,26,0.04) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.3s;
+      opacity: 0;
+    }
+
+    body:hover .cursor-glow { opacity: 1; }
+
+    /* ---- TYPEWRITER INTRO ---- */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s ease, visibility 0.8s;
+    }
+
+    .intro-overlay.fade-out {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .intro-text {
+      font-family: var(--mono);
+      font-size: 1.2rem;
+      color: var(--text-body);
+      letter-spacing: 0.05em;
+      white-space: pre;
+      overflow: hidden;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .intro-text .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--pop);
+      margin-left: 2px;
+      vertical-align: text-bottom;
+      animation: blink 0.7s step-end infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ---- SCROLL REVEAL ---- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---- HEADER ---- */
+    header {
+      padding: 120px 0 80px;
+      position: relative;
+      min-height: 480px;
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-3d {
+      position: absolute;
+      right: -60px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 420px;
+      height: 460px;
+      z-index: 1;
+      opacity: 0.35;
+    }
+
+    .hero-3d canvas {
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    .name {
+      font-family: var(--serif);
+      font-size: 10rem;
+      font-weight: 400;
+      line-height: 0.85;
+      letter-spacing: -0.04em;
+      color: #fff;
+      margin-bottom: 36px;
+      position: relative;
+    }
+
+    .name em {
+      font-style: italic;
+      color: var(--pop);
+      transition: color 0.3s;
+    }
+
+    .name:hover em { color: #fff; }
+    .name:hover { color: var(--pop); }
+
+    .subtitle {
+      font-family: var(--sans);
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--text-body);
+      line-height: 1.9;
+      max-width: 520px;
+    }
+
+    .subtitle strong {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* ---- SECTION QUESTION ---- */
+    .section-q {
+      font-family: var(--serif);
+      font-size: 3.5rem;
+      font-weight: 400;
+      color: #fff;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .section-q .q-mark {
+      color: var(--pop);
+    }
+
+    .section-rule {
+      width: 60px;
+      height: 3px;
+      background: var(--pop);
+      border: none;
+      margin-bottom: 40px;
+      border-radius: 2px;
+    }
+
+    section {
+      margin-bottom: 120px;
+    }
+
+    .section-intro {
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--text-body);
+      line-height: 1.8;
+      max-width: 620px;
+      margin-bottom: 48px;
+    }
+
+    /* ---- PROJECTS ---- */
+    .project {
+      padding: 36px 0;
+      border-bottom: 1px solid #1e1e1e;
+      position: relative;
+      transition: padding-left 0.4s ease;
+    }
+
+    .project::before {
+      content: '';
+      position: absolute;
+      left: -36px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--pop);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 0.4s ease;
+    }
+
+    .project:hover { padding-left: 24px; }
+    .project:hover::before { transform: scaleY(1); }
+    .project:first-of-type { padding-top: 0; }
+    .project:last-of-type { border-bottom: none; }
+
+    .project-title {
+      font-family: var(--serif);
+      font-size: 2.8rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      transition: letter-spacing 0.4s ease;
+    }
+
+    .project:hover .project-title { letter-spacing: 0.02em; }
+
+    .project-title a {
+      color: #fff;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .project-title a:hover { color: var(--pop); }
+
+    .project-title .ext {
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      color: var(--text-tertiary);
+      margin-left: 10px;
+      vertical-align: super;
+      transition: color 0.3s, transform 0.3s;
+      display: inline-block;
+    }
+
+    .project:hover .ext {
+      color: var(--pop);
+      transform: translate(3px, -3px);
+    }
+
+    .project-blurb {
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--text-body);
+      line-height: 1.6;
+      margin-bottom: 14px;
+      max-width: 560px;
+    }
+
+    .stack {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.03em;
+      transition: color 0.3s;
+    }
+
+    .project:hover .stack { color: var(--text-body); }
+
+    /* ---- TRAITS ---- */
+    .traits-grid {
+      display: grid;
+      gap: 0;
+      counter-reset: trait;
+    }
+
+    .trait {
+      counter-increment: trait;
+      padding: 28px 0;
+      border-bottom: 1px solid #1e1e1e;
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 20px;
+      align-items: baseline;
+      transition: padding-left 0.3s ease;
+    }
+
+    .trait:hover { padding-left: 12px; }
+    .trait:last-child { border-bottom: none; }
+
+    .trait-num {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--pop);
+    }
+
+    .trait-num::before {
+      content: '0' counter(trait);
+    }
+
+    .trait-content {}
+
+    .trait-name {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      color: #fff;
+      margin-bottom: 6px;
+      transition: color 0.3s;
+    }
+
+    .trait:hover .trait-name { color: var(--pop); }
+
+    .trait-desc {
+      font-size: 1rem;
+      color: var(--text-body);
+      line-height: 1.6;
+    }
+
+    /* ---- INSPIRATION LISTS ---- */
+    .list-item {
+      padding: 22px 0;
+      border-bottom: 1px solid #1e1e1e;
+      transition: padding-left 0.3s ease;
+    }
+
+    .list-item:hover { padding-left: 14px; }
+    .list-item:last-child { border-bottom: none; }
+
+    .list-header {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 28px;
+      align-items: baseline;
+    }
+
+    .list-name {
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      color: #fff;
+      transition: color 0.3s;
+    }
+
+    .list-item:hover .list-name { color: var(--pop); }
+
+    .list-note {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--text-body);
+      font-style: italic;
+    }
+
+    /* ---- PRODUCTS I LOVE ---- */
+    .product-item {
+      padding: 32px 0;
+      border-bottom: 1px solid #1e1e1e;
+      transition: padding-left 0.3s ease;
+    }
+
+    .product-item:hover { padding-left: 14px; }
+    .product-item:last-child { border-bottom: none; }
+
+    .product-header {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .product-name {
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      color: #fff;
+      transition: color 0.3s;
+    }
+
+    .product-item:hover .product-name { color: var(--pop); }
+
+    .product-why {}
+
+    .why-label {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--pop);
+      margin-bottom: 6px;
+    }
+
+    .why-text {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--text-body);
+      line-height: 1.7;
+    }
+
+    /* ---- FUTURE / AI ---- */
+    .future-text {
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--text-body);
+      line-height: 2;
+      max-width: 640px;
+    }
+
+    .future-text em {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      color: var(--pop);
+      font-style: italic;
+    }
+
+    /* ---- PROSE ---- */
+    .prose {
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--text-body);
+      line-height: 2;
+      max-width: 600px;
+    }
+
+    /* ---- CONTACT ---- */
+    .contact-row {
+      display: flex;
+      gap: 40px;
+    }
+
+    .contact-row a {
+      font-family: var(--mono);
+      font-size: 1rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: color 0.25s, letter-spacing 0.3s;
+    }
+
+    .contact-row a:hover {
+      color: var(--pop);
+      letter-spacing: 0.1em;
+    }
+
+    /* ---- FOOTER ---- */
+    footer {
+      padding: 60px 0 80px;
+      border-top: 1px solid #1e1e1e;
+    }
+
+    footer p {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text-tertiary);
+      letter-spacing: 0.05em;
+    }
+
+    /* ---- ANIMATED GRADIENT BG (spell.sh inspired) ---- */
+    .gradient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      opacity: 1;
+      transition: opacity 2s ease;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .gradient-bg.fade-out {
+      opacity: 0;
+    }
+
+    .gradient-bg canvas {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ---- EASTER EGG ---- */
+    .period {
+      display: inline-block;
+      transition: transform 0.3s ease, color 0.3s;
+      cursor: default;
+    }
+
+    .period:hover {
+      transform: scale(2.5) translateY(-4px);
+      color: var(--pop);
+    }
+
+    /* ---- PRODUCT HOVER EASTER EGGS ---- */
+    .product-easter-egg {
+      position: fixed;
+      bottom: -100%;
+      right: 40px;
+      z-index: 100;
+      pointer-events: none;
+      transition: bottom 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+      opacity: 0;
+    }
+
+    .product-easter-egg.active {
+      bottom: 20px;
+      opacity: 0.6;
+    }
+
+    .product-easter-egg img {
+      max-height: 28vh;
+      width: auto;
+      display: block;
+      border-radius: 6px;
+    }
+
+    /* OB-4 */
+    #ob4-egg img {
+      max-height: 26vh;
+      filter: drop-shadow(0 4px 20px rgba(255,94,26,0.2));
+    }
+
+    /* Tesla FSD effect */
+    .fsd-overlay {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 0;
+      z-index: 100;
+      pointer-events: none;
+      overflow: hidden;
+      transition: height 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      background: linear-gradient(to top, rgba(0,100,255,0.06) 0%, transparent 100%);
+    }
+
+    .fsd-overlay.active {
+      height: 140px;
+    }
+
+    .fsd-overlay .fsd-grid {
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(90deg, rgba(0,140,255,0.04) 0px, transparent 1px, transparent 50px),
+        repeating-linear-gradient(0deg, rgba(0,140,255,0.03) 0px, transparent 1px, transparent 50px);
+      animation: fsd-scan 2s linear infinite;
+    }
+
+    .fsd-overlay .fsd-line {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0,140,255,0.4), transparent);
+      animation: fsd-sweep 1.5s ease-in-out infinite;
+    }
+
+    @keyframes fsd-scan {
+      from { transform: translateY(50px); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes fsd-sweep {
+      0%, 100% { bottom: 0; opacity: 0; }
+      50% { bottom: 120px; opacity: 1; }
+    }
+
+    @keyframes fsd-dot {
+      from { opacity: 0.15; transform: scale(0.8); }
+      to { opacity: 0.7; transform: scale(1.1); }
+    }
+
+    /* Weber Bird */
+    #weber-egg {
+      right: 50px;
+    }
+
+    #weber-egg img {
+      max-height: 28vh;
+      opacity: 0.8;
+    }
+
+    /* Honda newspaper */
+    #honda-egg {
+      right: auto;
+      left: 50px;
+    }
+
+    #honda-egg img {
+      max-height: 24vh;
+      filter: sepia(0.6) contrast(1.05) brightness(0.9);
+      border: 2px solid #3a3530;
+      box-shadow: 3px 3px 0 #1a1815, 6px 6px 15px rgba(0,0,0,0.4);
+      transform: rotate(-1.5deg);
+    }
+
+    #honda-egg.active img {
+      animation: newspaper-in 0.4s ease-out;
+    }
+
+    @keyframes newspaper-in {
+      from { transform: rotate(-5deg) scale(0.9); opacity: 0; }
+      to { transform: rotate(-1.5deg) scale(1); opacity: 1; }
+    }
+
+    /* ---- DEPTH GALLERY OVERLAY ---- */
+    .gallery-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: #060606;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.6s ease, visibility 0.6s;
+      overflow: hidden;
+    }
+
+    .gallery-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .gallery-overlay canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .gallery-close {
+      position: fixed;
+      top: 28px;
+      right: 32px;
+      z-index: 10001;
+      width: 44px;
+      height: 44px;
+      background: none;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50%;
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.3s, transform 0.3s;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .gallery-overlay.open .gallery-close {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .gallery-close:hover {
+      border-color: var(--pop);
+      transform: rotate(90deg);
+    }
+
+    .gallery-hint {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10001;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.6s 0.8s;
+    }
+
+    .gallery-overlay.open .gallery-hint {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* View Gallery button */
+    .view-gallery-btn {
+      display: inline-block;
+      padding: 14px 36px;
+      margin-top: 28px;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      color: #fff;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 0;
+      cursor: pointer;
+      transition: border-color 0.3s, color 0.3s, letter-spacing 0.4s, background 0.3s;
+      text-decoration: none;
+    }
+
+    .view-gallery-btn:hover {
+      border-color: var(--pop);
+      color: var(--pop);
+      letter-spacing: 0.15em;
+      background: rgba(255,94,26,0.04);
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 700px) {
+      header {
+        padding: 72px 0 60px;
+        min-height: auto;
+      }
+
+      .hero-3d {
+        position: relative;
+        right: auto;
+        top: auto;
+        transform: none;
+        width: 100%;
+        height: 300px;
+        margin-bottom: 20px;
+      }
+
+      .name { font-size: 5.5rem; }
+      .section-q { font-size: 2.4rem; }
+      .project-title { font-size: 2rem; }
+
+      .list-header, .product-header {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .trait {
+        grid-template-columns: 36px 1fr;
+      }
+
+      .contact-row {
+        flex-direction: column;
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated gradient background -->
+  <div class="gradient-bg" id="gradientBg">
+    <canvas id="gradientCanvas"></canvas>
+  </div>
+
+  <!-- Fluid blobs -->
+  <div class="blob blob-1" id="blob1"></div>
+  <div class="blob blob-2" id="blob2"></div>
+  <div class="blob blob-3" id="blob3"></div>
+
+  <!-- Cursor glow -->
+  <div class="cursor-glow" id="glow"></div>
+
+  <!-- Typewriter intro -->
+  <div class="intro-overlay" id="intro">
+    <div class="intro-text" id="introText"><span class="cursor-blink"></span></div>
+  </div>
+
+  <div class="page">
+
+    <header class="reveal">
+      <div class="hero-text">
+        <h1 class="name">S<em>e</em>b<span class="period">.</span></h1>
+        <p class="subtitle">
+          Product designer. Builder, explorer,<br>
+          collector of cool rare things.<br><br>
+          <strong>13+ years</strong> designing healthcare technology.<br>
+          Tampa, FL. British-born.<br><br>
+          Partner to my beautiful wife <strong>V</strong>,<br>
+          and loving father to <strong>E</strong>. They are my world.
+        </p>
+      </div>
+      <div class="hero-3d" id="hero3d"></div>
+    </header>
+
+    <!-- WHAT AM I BUILDING? -->
+    <section class="reveal">
+      <h2 class="section-q">What am I building<span class="q-mark">?</span></h2>
+      <hr class="section-rule">
+      <p class="section-intro">
+        I use the latest in AI, 3D, and web technologies to build real products that solve real problems. From healthcare compliance tools to interactive data visualizations, the goal is always the same — ship something meaningful and get it into the hands of people who need it.
+      </p>
+
+      <div class="project">
+        <div class="project-title">
+          <a href="https://www.rocketmanifest.com" target="_blank" rel="noopener">Rocket Manifest <span class="ext">&#8599;</span></a>
+        </div>
+        <p class="project-blurb">Every SpaceX launch, visualized in 3D on an interactive globe.</p>
+        <span class="stack">React / Three.js / SpaceX API</span>
+      </div>
+
+      <div class="project">
+        <div class="project-title">
+          <a href="https://www.phiprotect.ai" target="_blank" rel="noopener">PhiProtect.ai <span class="ext">&#8599;</span></a>
+        </div>
+        <p class="project-blurb">AI-powered PHI detection for healthcare organizations.</p>
+        <span class="stack">AI/ML / Healthcare / Compliance</span>
+      </div>
+
+      <div class="project">
+        <div class="project-title">Pay Fair Health</div>
+        <p class="project-blurb">Fighting medical billing upcoding with AI agents built on LangChain.</p>
+        <span class="stack">LangChain / AI Agents / Medical Billing</span>
+      </div>
+
+      <div class="project">
+        <div class="project-title">Page Dim</div>
+        <p class="project-blurb">A Chrome extension to dim any webpage. Simple. Useful. Shipped.</p>
+        <span class="stack">Chrome Extension / JavaScript / Manifest V3</span>
+      </div>
+
+      <div class="project">
+        <div class="project-title">GaragePass</div>
+        <p class="project-blurb">QR-code-based digital vehicle story pages for car shows and collectors.</p>
+        <span class="stack">QR / MVP / Automotive</span>
+      </div>
+
+      <div class="project">
+        <div class="project-title">
+          <a href="https://www.thehondaproject.com" target="_blank" rel="noopener">The Honda Project <span class="ext">&#8599;</span></a>
+        </div>
+        <p class="project-blurb">A digital museum cataloguing every variant of rare vintage Honda mini bikes across all countries.</p>
+        <span class="stack">Passion Project / Museum / Honda</span>
+      </div>
+    </section>
+
+    <!-- WHAT AM I BEST AT? -->
+    <section class="reveal">
+      <h2 class="section-q">What am I best at<span class="q-mark">?</span></h2>
+      <hr class="section-rule">
+      <div class="traits-grid">
+        <div class="trait">
+          <span class="trait-num"></span>
+          <div class="trait-content">
+            <div class="trait-name">Product Thinking</div>
+            <div class="trait-desc">Connecting user needs to business outcomes. Seeing the whole board, not just the next move.</div>
+          </div>
+        </div>
+        <div class="trait">
+          <span class="trait-num"></span>
+          <div class="trait-content">
+            <div class="trait-name">Zero-to-One Execution</div>
+            <div class="trait-desc">Taking an idea from napkin sketch to shipped product. Comfortable in ambiguity, energized by constraints.</div>
+          </div>
+        </div>
+        <div class="trait">
+          <span class="trait-num"></span>
+          <div class="trait-content">
+            <div class="trait-name">Design Systems</div>
+            <div class="trait-desc">Building component architectures that scale across teams and products without losing coherence.</div>
+          </div>
+        </div>
+        <div class="trait">
+          <span class="trait-num"></span>
+          <div class="trait-content">
+            <div class="trait-name">Healthcare Domain</div>
+            <div class="trait-desc">13+ years navigating compliance, clinical workflows, and the gap between regulation and user experience.</div>
+          </div>
+        </div>
+        <div class="trait">
+          <span class="trait-num"></span>
+          <div class="trait-content">
+            <div class="trait-name">Bridging Design &amp; Engineering</div>
+            <div class="trait-desc">I build what I design. I understand the tradeoffs because I live on both sides of the handoff.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHO AM I INSPIRED BY? -->
+    <section class="reveal">
+      <h2 class="section-q">Who am I inspired by<span class="q-mark">?</span></h2>
+      <hr class="section-rule">
+      <div class="list-item">
+        <div class="list-header">
+          <span class="list-name">Salehe Bembury</span>
+          <span class="list-note">Treats product design as fine art — every texture and form is intentional</span>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="list-header">
+          <span class="list-name">Virgil Abloh</span>
+          <span class="list-note">Showed that design is a conversation between high and low culture</span>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="list-header">
+          <span class="list-name">Dieter Rams</span>
+          <span class="list-note">Defined what it means to remove everything that doesn't matter</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT PRODUCTS DO I LOVE? -->
+    <section class="reveal">
+      <h2 class="section-q">What products do I love<span class="q-mark">?</span></h2>
+      <hr class="section-rule">
+
+      <div class="product-item" id="product-ob4">
+        <div class="product-header">
+          <span class="product-name">Teenage Engineering OB-4</span>
+          <div class="product-why">
+            <div class="why-label">Why?</div>
+            <div class="why-text">A speaker that feels like an object from the future and the past at once. Every detail serves both function and feeling.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-item" id="product-tesla">
+        <div class="product-header">
+          <span class="product-name">Tesla FSD</span>
+          <div class="product-why">
+            <div class="why-label">Why?</div>
+            <div class="why-text">Redefined what is possible through robotics, AI, and hardware. Redefined the most dangerous daily experience. The future is here, it's just not evenly distributed.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-item" id="product-weber">
+        <div class="product-header">
+          <span class="product-name">The Bird — Weber Workshops</span>
+          <div class="product-why">
+            <div class="why-label">Why?</div>
+            <div class="why-text">Engineering precision applied to the ritual of coffee. Every component is visible, intentional, and machined to tolerances that belong in aerospace.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-item" id="product-honda">
+        <div class="product-header">
+          <span class="product-name">Honda CT70</span>
+          <div class="product-why">
+            <div class="why-label">Why?</div>
+            <div class="why-text">Perfect dimensions of a vintage bike built with engaging history across the world. Inspired people to explore the unbeaten path. Jumped me into selling and buying vintage vehicles and items.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT DO I THINK OF THE FUTURE & AI? -->
+    <section class="reveal">
+      <h2 class="section-q">What do I think of the future &amp; AI<span class="q-mark">?</span></h2>
+      <hr class="section-rule">
+      <div class="future-text">
+        <p>We are standing at the edge of a shift that is bigger than the internet, bigger than mobile. AI is not a tool — it is a new material. The designers and builders who understand this first will define the next era of products. I believe the best interfaces of the next decade won't look like chat boxes. They will be ambient, contextual, and invisible until you need them.</p>
+        <br>
+        <p>I'm building with AI every day — not theoretically, but in production. Healthcare, compliance, data visualization. <em>The gap between what's possible and what's shipped has never been smaller.</em> That excites me more than anything.</p>
+      </div>
+    </section>
+
+    <!-- PHOTOGRAPHY -->
+    <section class="reveal">
+      <h2 class="section-q">Photography<span class="q-mark">.</span></h2>
+      <hr class="section-rule">
+      <p class="prose">
+        I shoot what catches my eye — light on old surfaces, the geometry of machines, quiet moments between the noise. No agenda, no genre. Just a way of paying attention.
+      </p>
+      <button class="view-gallery-btn" id="openGallery">View Gallery</button>
+    </section>
+
+    <!-- HOBBIES -->
+    <section class="reveal">
+      <h2 class="section-q">After hours<span class="q-mark">.</span></h2>
+      <hr class="section-rule">
+      <p class="prose">
+        When I'm not building software, I build and restore things with my hands. I collect vintage Honda mini bikes — CT70s, ST70s, NSR50s — antique signs, vintage lighters, opals, and odd beautiful objects from another era.
+      </p>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="reveal">
+      <h2 class="section-q">Say hello<span class="q-mark">.</span></h2>
+      <hr class="section-rule">
+      <div class="contact-row">
+        <a href="mailto:hello@example.com">Email</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://x.com" target="_blank" rel="noopener">X / Twitter</a>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 Seb</p>
+    </footer>
+
+  </div>
+
+  <!-- Depth Gallery Overlay -->
+  <div class="gallery-overlay" id="galleryOverlay">
+    <canvas class="gallery-canvas" id="galleryCanvas"></canvas>
+    <button class="gallery-close" id="galleryClose">&times;</button>
+    <div class="gallery-hint">scroll to explore</div>
+  </div>
+
+  <!-- Product Easter Egg Overlays -->
+  <!-- Replace .svg with your actual .png images for better quality -->
+  <div class="product-easter-egg" id="ob4-egg">
+    <img src="images/ob4.svg" alt="Teenage Engineering OB-4">
+  </div>
+
+  <div class="fsd-overlay" id="fsd-overlay">
+    <div class="fsd-grid"></div>
+    <div class="fsd-line"></div>
+  </div>
+
+  <div class="product-easter-egg" id="weber-egg">
+    <img src="images/weber-bird.svg" alt="The Bird — Weber Workshops">
+  </div>
+
+  <div class="product-easter-egg" id="honda-egg">
+    <img src="images/honda-soichiro.svg" alt="Soichiro Honda">
+  </div>
+
+  <script>
+    // ---- Typewriter intro ----
+    const introLines = ['designer.', 'builder.', 'explorer.', '', 'welcome.'];
+    const introEl = document.getElementById('introText');
+    const introOverlay = document.getElementById('intro');
+    let lineIdx = 0, charIdx = 0, currentText = '';
+
+    function typeIntro() {
+      if (lineIdx >= introLines.length) {
+        setTimeout(() => {
+          introOverlay.classList.add('fade-out');
+          setTimeout(() => introOverlay.remove(), 800);
+        }, 600);
+        return;
+      }
+      const line = introLines[lineIdx];
+      if (line === '') { currentText += '\n'; lineIdx++; setTimeout(typeIntro, 300); return; }
+      if (charIdx < line.length) {
+        currentText += line[charIdx];
+        introEl.innerHTML = currentText + '<span class="cursor-blink"></span>';
+        charIdx++;
+        setTimeout(typeIntro, 30 + Math.random() * 40);
+      } else {
+        currentText += '\n'; charIdx = 0; lineIdx++;
+        setTimeout(typeIntro, 400);
+      }
+    }
+    setTimeout(typeIntro, 500);
+
+    // ---- Scroll reveal ----
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => observer.observe(el));
+
+    // ---- Blobs fade in ----
+    setTimeout(() => {
+      document.querySelectorAll('.blob').forEach(b => b.classList.add('visible'));
+    }, 1000);
+
+    // ---- Cursor glow ----
+    const glow = document.getElementById('glow');
+    document.addEventListener('mousemove', (e) => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+
+    // ---- Easter egg: period spin ----
+    const period = document.querySelector('.period');
+    period.addEventListener('dblclick', () => {
+      document.body.style.transition = 'background 0.6s';
+      document.body.style.background = '#0a0604';
+      period.style.color = 'var(--pop)';
+      period.style.transform = 'scale(3) translateY(-6px) rotate(360deg)';
+      setTimeout(() => {
+        document.body.style.background = '';
+        period.style.transform = '';
+        period.style.color = '';
+      }, 1200);
+    });
+
+    // ---- Animated Gradient Background (spell.sh inspired) ----
+    (function() {
+      const canvas = document.getElementById('gradientCanvas');
+      const ctx = canvas.getContext('2d');
+      const bg = document.getElementById('gradientBg');
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const colors = [
+        { r: 255, g: 94, b: 26 },   // orange pop
+        { r: 20, g: 10, b: 5 },     // near black warm
+        { r: 60, g: 20, b: 5 },     // deep amber
+      ];
+
+      const blobs = [
+        { x: 0.3, y: 0.2, vx: 0.0003, vy: 0.0004, r: 0.5, ci: 0 },
+        { x: 0.7, y: 0.8, vx: -0.0002, vy: -0.0003, r: 0.4, ci: 1 },
+        { x: 0.5, y: 0.5, vx: 0.0004, vy: -0.0002, r: 0.6, ci: 2 },
+        { x: 0.2, y: 0.7, vx: -0.0003, vy: 0.0002, r: 0.35, ci: 0 },
+      ];
+
+      let animId;
+      function drawGradient() {
+        const w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        for (const b of blobs) {
+          b.x += b.vx + Math.sin(Date.now() * 0.0005) * 0.0002;
+          b.y += b.vy + Math.cos(Date.now() * 0.0004) * 0.0002;
+          if (b.x < -0.2 || b.x > 1.2) b.vx *= -1;
+          if (b.y < -0.2 || b.y > 1.2) b.vy *= -1;
+
+          const c = colors[b.ci];
+          const grad = ctx.createRadialGradient(
+            b.x * w, b.y * h, 0,
+            b.x * w, b.y * h, b.r * Math.max(w, h)
+          );
+          grad.addColorStop(0, `rgba(${c.r},${c.g},${c.b},0.06)`);
+          grad.addColorStop(0.5, `rgba(${c.r},${c.g},${c.b},0.02)`);
+          grad.addColorStop(1, 'transparent');
+
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+        }
+
+        animId = requestAnimationFrame(drawGradient);
+      }
+
+      drawGradient();
+
+      // Fade out after 5 seconds
+      setTimeout(() => {
+        bg.classList.add('fade-out');
+        setTimeout(() => {
+          cancelAnimationFrame(animId);
+          bg.remove();
+        }, 2000);
+      }, 5000);
+    })();
+
+    // ---- Product Hover Easter Eggs ----
+    (function() {
+      // OB-4 speaker slides up
+      const ob4 = document.getElementById('product-ob4');
+      const ob4Egg = document.getElementById('ob4-egg');
+      if (ob4 && ob4Egg) {
+        ob4.addEventListener('mouseenter', () => ob4Egg.classList.add('active'));
+        ob4.addEventListener('mouseleave', () => ob4Egg.classList.remove('active'));
+      }
+
+      // Tesla FSD scan effect with lidar-like dots
+      const tesla = document.getElementById('product-tesla');
+      const fsdOverlay = document.getElementById('fsd-overlay');
+      if (tesla && fsdOverlay) {
+        // Create random "detection" dots
+        const dotsContainer = fsdOverlay.querySelector('.fsd-grid');
+        for (let i = 0; i < 30; i++) {
+          const dot = document.createElement('div');
+          dot.style.cssText = `
+            position: absolute;
+            width: ${3 + Math.random() * 5}px;
+            height: ${3 + Math.random() * 5}px;
+            background: rgba(0,140,255,${0.2 + Math.random() * 0.4});
+            border-radius: 50%;
+            left: ${Math.random() * 100}%;
+            top: ${Math.random() * 100}%;
+            animation: fsd-dot ${1 + Math.random() * 2}s ease-in-out infinite alternate;
+            animation-delay: ${Math.random() * 2}s;
+          `;
+          dotsContainer.appendChild(dot);
+        }
+
+        // Add detection box outlines
+        for (let i = 0; i < 4; i++) {
+          const box = document.createElement('div');
+          box.style.cssText = `
+            position: absolute;
+            width: ${40 + Math.random() * 60}px;
+            height: ${25 + Math.random() * 35}px;
+            border: 1px solid rgba(0,140,255,${0.15 + Math.random() * 0.2});
+            left: ${10 + Math.random() * 70}%;
+            top: ${10 + Math.random() * 60}%;
+            animation: fsd-dot ${2 + Math.random() * 2}s ease-in-out infinite alternate;
+            animation-delay: ${Math.random() * 1.5}s;
+          `;
+          dotsContainer.appendChild(box);
+        }
+
+        tesla.addEventListener('mouseenter', () => fsdOverlay.classList.add('active'));
+        tesla.addEventListener('mouseleave', () => fsdOverlay.classList.remove('active'));
+      }
+
+      // Weber Bird slides up from right
+      const weber = document.getElementById('product-weber');
+      const weberEgg = document.getElementById('weber-egg');
+      if (weber && weberEgg) {
+        weber.addEventListener('mouseenter', () => weberEgg.classList.add('active'));
+        weber.addEventListener('mouseleave', () => weberEgg.classList.remove('active'));
+      }
+
+      // Honda newspaper slides up from left
+      const honda = document.getElementById('product-honda');
+      const hondaEgg = document.getElementById('honda-egg');
+      if (honda && hondaEgg) {
+        honda.addEventListener('mouseenter', () => hondaEgg.classList.add('active'));
+        honda.addEventListener('mouseleave', () => hondaEgg.classList.remove('active'));
+      }
+    })();
+  </script>
+
+  <!-- Three.js 3D Hero -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://esm.sh/three@0.160.0",
+      "three/addons/": "https://esm.sh/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+
+    const container = document.getElementById('hero3d');
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+    camera.position.set(0, 0, 5);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setClearColor(0x000000, 0);
+    container.appendChild(renderer.domElement);
+
+    // Lighting
+    scene.add(new THREE.AmbientLight(0xffffff, 0.15));
+
+    const light1 = new THREE.PointLight(0xff5e1a, 3, 20);
+    light1.position.set(3, 3, 3);
+    scene.add(light1);
+
+    const light2 = new THREE.PointLight(0xff5e1a, 1.8, 20);
+    light2.position.set(-3, -2, 2);
+    scene.add(light2);
+
+    const rimLight = new THREE.PointLight(0xffffff, 1.0, 20);
+    rimLight.position.set(0, 2, -4);
+    scene.add(rimLight);
+
+    // Torus Knot
+    const geo = new THREE.TorusKnotGeometry(1.0, 0.32, 180, 32, 2, 3);
+
+    const mat = new THREE.MeshStandardMaterial({
+      color: 0x111111,
+      metalness: 0.9,
+      roughness: 0.12,
+      emissive: 0xff5e1a,
+      emissiveIntensity: 0.08,
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    scene.add(mesh);
+
+    const wireMat = new THREE.MeshBasicMaterial({ color: 0xff5e1a, wireframe: true, transparent: true, opacity: 0.05 });
+    const wire = new THREE.Mesh(geo, wireMat);
+    scene.add(wire);
+
+    // Scroll-driven animation — only animate as user scrolls
+    let scrollY = 0;
+    let lastScrollY = 0;
+    let scrollVelocity = 0;
+    let baseRotY = 0;
+
+    window.addEventListener('scroll', () => {
+      scrollY = window.scrollY || window.pageYOffset;
+      scrollVelocity = Math.abs(scrollY - lastScrollY);
+      lastScrollY = scrollY;
+    }, { passive: true });
+
+    // Mouse tilt target
+    let mouseX = 0, mouseY = 0;
+    container.addEventListener('mousemove', (e) => {
+      const r = container.getBoundingClientRect();
+      mouseX = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      mouseY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    });
+
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      // Scroll drives the rotation — continuous but tied to page position
+      const scrollNorm = scrollY * 0.001;
+      baseRotY += scrollVelocity * 0.002;
+      scrollVelocity *= 0.95; // decay
+
+      // Very slow continuous drift + scroll-driven rotation
+      mesh.rotation.x = Math.sin(t * 0.08) * 0.2 + mouseY * 0.04;
+      mesh.rotation.y = baseRotY + t * 0.03;
+      mesh.rotation.z = Math.cos(t * 0.06) * 0.08 + mouseX * 0.02;
+      wire.rotation.copy(mesh.rotation);
+
+      // Subtle float
+      const floatY = Math.sin(t * 0.2) * 0.05;
+      mesh.position.y = floatY;
+      wire.position.y = floatY;
+
+      // Gentle breathe
+      const s = 1 + Math.sin(t * 0.15) * 0.015;
+      mesh.scale.setScalar(s);
+      wire.scale.setScalar(s);
+
+      // Very subtle emissive pulse
+      mat.emissiveIntensity = 0.06 + Math.sin(t * 0.3) * 0.015;
+      wireMat.opacity = 0.04 + Math.sin(t * 0.25) * 0.01;
+
+      // Slow light orbit
+      light1.position.x = Math.cos(t * 0.1) * 3.5;
+      light1.position.z = Math.sin(t * 0.1) * 3.5;
+      light2.position.x = Math.sin(t * 0.08) * -3;
+      light2.position.z = Math.cos(t * 0.08) * 2;
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    window.addEventListener('resize', () => {
+      const w = container.clientWidth, h = container.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+
+    // ---- DEPTH GALLERY (Codrops-inspired) ----
+    (function initDepthGallery() {
+      const overlay = document.getElementById('galleryOverlay');
+      const canvas = document.getElementById('galleryCanvas');
+      const closeBtn = document.getElementById('galleryClose');
+      const openBtn = document.getElementById('openGallery');
+      if (!overlay || !canvas || !openBtn) return;
+
+      let galleryActive = false;
+      let galleryInitialized = false;
+      let gScene, gCamera, gRenderer, gPlanes = [], gClock;
+      let gScrollTarget = 0, gScrollCurrent = 0, gVelocity = 0, gPrevScroll = 0;
+      let gPointerX = 0, gPointerY = 0, gPointerCurrentX = 0, gPointerCurrentY = 0;
+      let gAnimId = null;
+
+      // Placeholder photo data — replace textureSrc with your actual photo paths
+      const photoData = [
+        { color: '#2a1f1a', position: { x: -0.6, y: 0 }, bgColor: '#0a0806', blob1: '#ff5e1a', blob2: '#1a0a04' },
+        { color: '#1a2a1f', position: { x: 0.7, y: 0 }, bgColor: '#060a08', blob1: '#1aff5e', blob2: '#041a0a' },
+        { color: '#1a1f2a', position: { x: -0.5, y: 0 }, bgColor: '#06080a', blob1: '#1a5eff', blob2: '#040a1a' },
+        { color: '#2a1a1f', position: { x: 0.8, y: 0 }, bgColor: '#0a0608', blob1: '#ff1a5e', blob2: '#1a0408' },
+        { color: '#1f2a1a', position: { x: -0.7, y: 0 }, bgColor: '#080a06', blob1: '#5eff1a', blob2: '#0a1a04' },
+        { color: '#1f1a2a', position: { x: 0.6, y: 0 }, bgColor: '#08060a', blob1: '#5e1aff', blob2: '#08041a' },
+      ];
+
+      const planeGap = 5;
+
+      // Fragment shader (from Codrops source)
+      const bgFragShader = `
+        varying vec2 vUv;
+        uniform vec3 uBackgroundColor;
+        uniform vec3 uBlob1Color;
+        uniform vec3 uBlob2Color;
+        uniform float uTime;
+        uniform float uVelocityIntensity;
+
+        float random(vec2 coord) {
+          return fract(sin(dot(coord, vec2(12.9898, 78.233))) * 43758.5453123);
+        }
+
+        void main() {
+          vec3 color = uBackgroundColor;
+          float animTime = uTime * 0.00028;
+
+          vec2 blob1Center = vec2(
+            0.50 + sin(animTime * 1.0) * 0.13 + sin(animTime * 1.618) * 0.05,
+            0.48 + cos(animTime * 0.794) * 0.09
+          );
+          vec2 blob2Center = vec2(
+            0.35 + cos(animTime * 0.927) * 0.11,
+            0.55 + sin(animTime * 1.175) * 0.07
+          );
+
+          float blob1 = smoothstep(0.65, 0.0, distance(vUv, blob1Center));
+          float blob2 = smoothstep(0.5, 0.0, distance(vUv, blob2Center));
+
+          vec3 b1c = mix(uBlob1Color, uBackgroundColor, 0.35);
+          vec3 b2c = mix(uBlob2Color, uBackgroundColor, 0.35);
+          color = mix(color, b1c, blob1 * 0.9);
+          color = mix(color, b2c, blob2 * 0.9);
+
+          color += uVelocityIntensity * 0.10;
+
+          float grain = random(vUv * vec2(1387.13, 947.91)) - 0.5;
+          color += grain * 0.04;
+          color = clamp(color, 0.0, 1.0);
+
+          gl_FragColor = vec4(color, 1.0);
+        }
+      `;
+
+      const bgVertShader = `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = vec4(position.xy, 0.0, 1.0);
+        }
+      `;
+
+      function initGallery() {
+        if (galleryInitialized) return;
+
+        gClock = new THREE.Clock();
+
+        // Main scene for planes
+        gScene = new THREE.Scene();
+        gCamera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 200);
+        gCamera.position.set(0, 0, 6);
+
+        gRenderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+        gRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        gRenderer.setSize(window.innerWidth, window.innerHeight);
+        gRenderer.outputColorSpace = THREE.SRGBColorSpace;
+        gRenderer.autoClear = false;
+
+        // Background scene with shader
+        const bgScene = new THREE.Scene();
+        const bgCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+        const bgMat = new THREE.ShaderMaterial({
+          vertexShader: bgVertShader,
+          fragmentShader: bgFragShader,
+          depthWrite: false,
+          depthTest: false,
+          uniforms: {
+            uBackgroundColor: { value: new THREE.Color('#060606') },
+            uBlob1Color: { value: new THREE.Color('#ff5e1a') },
+            uBlob2Color: { value: new THREE.Color('#1a0a04') },
+            uTime: { value: 0 },
+            uVelocityIntensity: { value: 0 },
+          },
+        });
+        const bgMesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), bgMat);
+        bgScene.add(bgMesh);
+
+        // Create photo planes
+        const planeGeo = new THREE.PlaneGeometry(3, 3);
+
+        photoData.forEach((photo, i) => {
+          const planeMat = new THREE.MeshBasicMaterial({
+            color: photo.color,
+            side: THREE.DoubleSide,
+            transparent: true,
+            depthWrite: false,
+            opacity: i === 0 ? 1 : 0,
+          });
+          const planeMesh = new THREE.Mesh(planeGeo, planeMat);
+          planeMesh.position.set(photo.position.x, photo.position.y, -i * planeGap);
+          planeMesh.userData = { ...photo, baseX: photo.position.x };
+          gScene.add(planeMesh);
+          gPlanes.push(planeMesh);
+        });
+
+        // Store bg refs
+        gScene.userData = { bgScene, bgCamera, bgMat };
+
+        galleryInitialized = true;
+      }
+
+      function getActivePlaneIndex() {
+        let closest = 0, minDist = Infinity;
+        gPlanes.forEach((p, i) => {
+          const d = Math.abs(gCamera.position.z - p.position.z);
+          if (d < minDist) { minDist = d; closest = i; }
+        });
+        return closest;
+      }
+
+      function galleryAnimate() {
+        if (!galleryActive) return;
+        gAnimId = requestAnimationFrame(galleryAnimate);
+
+        const t = performance.now();
+
+        // Smooth scroll
+        gScrollCurrent += (gScrollTarget - gScrollCurrent) * 0.08;
+        const rawV = gScrollCurrent - gPrevScroll;
+        gVelocity += (rawV - gVelocity) * 0.12;
+        gVelocity = THREE.MathUtils.clamp(gVelocity, -1.5, 1.5);
+        gPrevScroll = gScrollCurrent;
+
+        // Camera position from scroll
+        const maxZ = 6;
+        const minZ = -(gPlanes.length - 1) * planeGap + 5;
+        gCamera.position.z = THREE.MathUtils.clamp(maxZ - gScrollCurrent * 0.01, minZ, maxZ);
+
+        // Mouse parallax (smoothed)
+        gPointerCurrentX += (gPointerX - gPointerCurrentX) * 0.08;
+        gPointerCurrentY += (gPointerY - gPointerCurrentY) * 0.08;
+
+        // Update planes
+        const absVel = Math.min(Math.abs(gVelocity), 1);
+
+        gPlanes.forEach((plane, i) => {
+          const dist = Math.abs(gCamera.position.z - plane.position.z);
+          const fadeDist = planeGap * 1.2;
+
+          // Opacity fade based on distance
+          plane.material.opacity = THREE.MathUtils.clamp(1 - dist / fadeDist, 0, 1);
+
+          // Parallax — each plane shifts based on mouse + depth
+          const parallaxFactor = 0.16 * (1 - i / gPlanes.length);
+          plane.position.x = plane.userData.baseX + gPointerCurrentX * parallaxFactor;
+          plane.position.y = gPointerCurrentY * parallaxFactor * 0.5;
+
+          // Breath effect — tilt + scale from velocity
+          plane.rotation.x = gPointerCurrentY * 0.03 + gVelocity * 0.045;
+          plane.rotation.y = gPointerCurrentX * 0.02;
+          const breathScale = 1 + absVel * 0.03;
+          plane.scale.setScalar(breathScale);
+
+          // Scroll drift
+          plane.position.y += gVelocity * 0.05 * (i % 2 === 0 ? 1 : -1);
+        });
+
+        // Update background mood
+        const { bgScene, bgCamera: bgCam, bgMat } = gScene.userData;
+        const activeIdx = getActivePlaneIndex();
+        const activePhoto = photoData[activeIdx];
+        if (activePhoto) {
+          bgMat.uniforms.uBackgroundColor.value.lerp(new THREE.Color(activePhoto.bgColor), 0.03);
+          bgMat.uniforms.uBlob1Color.value.lerp(new THREE.Color(activePhoto.blob1), 0.03);
+          bgMat.uniforms.uBlob2Color.value.lerp(new THREE.Color(activePhoto.blob2), 0.03);
+        }
+        bgMat.uniforms.uTime.value = t;
+        bgMat.uniforms.uVelocityIntensity.value += (absVel - bgMat.uniforms.uVelocityIntensity.value) * 0.1;
+
+        // Render bg then scene
+        gRenderer.clear();
+        gRenderer.render(bgScene, bgCam);
+        gRenderer.render(gScene, gCamera);
+      }
+
+      // Input handlers
+      function onGalleryWheel(e) {
+        e.preventDefault();
+        const delta = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+        gScrollTarget += delta;
+      }
+
+      let touchY = 0;
+      function onTouchStart(e) { touchY = e.touches[0]?.clientY ?? 0; }
+      function onTouchMove(e) {
+        e.preventDefault();
+        const y = e.touches[0]?.clientY ?? touchY;
+        gScrollTarget += (touchY - y) * 1.8;
+        touchY = y;
+      }
+
+      function onGalleryPointerMove(e) {
+        gPointerX = (e.clientX / window.innerWidth) * 2 - 1;
+        gPointerY = -((e.clientY / window.innerHeight) * 2 - 1);
+      }
+
+      function openGallery() {
+        initGallery();
+        galleryActive = true;
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+
+        // Reset state
+        gScrollTarget = 0;
+        gScrollCurrent = 0;
+        gVelocity = 0;
+        gPrevScroll = 0;
+        gCamera.position.z = 6;
+
+        // Bind events
+        canvas.addEventListener('wheel', onGalleryWheel, { passive: false });
+        canvas.addEventListener('touchstart', onTouchStart, { passive: true });
+        canvas.addEventListener('touchmove', onTouchMove, { passive: false });
+        canvas.addEventListener('pointermove', onGalleryPointerMove);
+
+        galleryAnimate();
+      }
+
+      function closeGallery() {
+        galleryActive = false;
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+
+        canvas.removeEventListener('wheel', onGalleryWheel);
+        canvas.removeEventListener('touchstart', onTouchStart);
+        canvas.removeEventListener('touchmove', onTouchMove);
+        canvas.removeEventListener('pointermove', onGalleryPointerMove);
+
+        if (gAnimId) cancelAnimationFrame(gAnimId);
+      }
+
+      openBtn.addEventListener('click', openGallery);
+      closeBtn.addEventListener('click', closeGallery);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && galleryActive) closeGallery();
+      });
+
+      // Resize
+      window.addEventListener('resize', () => {
+        if (!galleryInitialized || !gRenderer) return;
+        gCamera.aspect = window.innerWidth / window.innerHeight;
+        gCamera.updateProjectionMatrix();
+        gRenderer.setSize(window.innerWidth, window.innerHeight);
+      });
+    })();
+  </script>
+
+</body>
+</html>
